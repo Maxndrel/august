@@ -1,27 +1,137 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cooler cities, Augustine Ojumah</title><meta name="description" content="Urban heat island analysis and green space planning in Calgary.">
-<meta property="og:title" content="Cooler cities, Augustine Ojumah"><meta property="og:image" content="img/scaffold.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2310151f'/><path d='M6 10h20M6 16h20M6 22h20M10 6v20M22 6v20' stroke='%236ea8ff' stroke-width='2'/></svg>">
-<link rel="stylesheet" href="style.css"><script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script></head><body>
-<nav aria-label="Main"><b><a href="index.html">Augustine Ojumah</a></b><div><a href="index.html">Home</a><a href="work.html" aria-current="page">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><button class="theme" type="button"></button></nav>
-<main><section id="heat">
-<h1>Cooler cities</h1>
-<p class="lead">Calgary’s surface heat against its vegetation, 2016. Drag to compare.</p>
-<div class="map" id="map"><img src="img/heat.jpg" alt="Land surface temperature map of Calgary, 2016"><img src="img/ndvi.jpg" alt="NDVI vegetation map of Calgary, 2016"><i></i></div>
-<div class="ends"><span>Surface temperature (20 to 45 °C)</span><span>Vegetation (NDVI 0 to 1)</span></div>
-<input type="range" value="50" aria-label="Compare temperature and vegetation" oninput="map.style.setProperty('--x',this.value+'%')">
-<ol class="steps"><li>Gather Landsat thermal and Sentinel-2 multispectral observations, 2015 to 2023.</li><li>Mask clouds, prepare rasters and compute NDVI.</li><li>Model with a linear regression baseline and LightGBM.</li><li>Map hot spots and assess green-space opportunities.</li></ol>
-<dl><div><dt>LightGBM model R²</dt><dd>0.42</dd></div><div><dt>Model RMSE</dt><dd>4.69 °C</dd></div><div><dt>Scenario period</dt><dd>2024–33</dd></div></dl>
-<p class="lead" style="margin-top:24px">Vegetation was negatively related to surface temperature. The model captures only some of the spatial variation; urban form and climate variables could improve it.</p>
-<div class="two"><figure><img src="img/predicted.jpg" alt="Predicted Calgary surface temperature for 2024" style="border-radius:18px"><figcaption>Predicted surface temperature, 2024</figcaption></figure>
-<div class="card"><ul><li>Put tree canopy and green space in heat-vulnerable areas first.</li><li>Use green roofs and vertical planting where land is tight.</li><li>Monitor urban change with NDVI mapping.</li><li>Pair temperature modelling with site and infrastructure design.</li></ul></div></div>
-<p class="note">Exploratory academic research, not a completed municipal design.</p>
-</section>
-</main>
-<footer><p>Ojumah Augustine Ikechukwu, Calgary, Alberta</p><a href="mailto:augustineojumah.i@gmail.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Email</a><a href="https://linkedin.com/in/augustine-ojumah-38a005164"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>LinkedIn</a><a href="portfolio.pdf" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download portfolio (PDF)</a></footer>
-<nav class="tabs" aria-label="Pages"><a href="index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M9 20v-6h6v6"/></svg>Home</a><a href="work.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18"/></svg>Work</a><a href="about.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>About</a><a href="contact.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Contact</a></nav><script>(()=>{const r=document.documentElement,b=document.querySelector('.theme'),m=matchMedia('(prefers-color-scheme: dark)');
-const dark=()=>r.dataset.theme?r.dataset.theme==='dark':m.matches;
-const label=()=>{b.innerHTML=dark()?'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16a4 4 0 100-8 4 4 0 000 8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/></svg>':'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/></svg>';b.setAttribute('aria-label','Switch to '+(dark()?'light':'dark')+' mode')};
-b.onclick=()=>{r.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}label()};
-m.addEventListener('change',label);label()})()</script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Cooler cities, Augustine Ojumah</title>
+    <meta
+      name="description"
+      content="Urban heat island analysis and green space planning in Calgary."
+    />
+    <meta property="og:title" content="Cooler cities, Augustine Ojumah" />
+    <meta property="og:image" content="img/scaffold.jpg" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2310151f'/><path d='M6 10h20M6 16h20M6 22h20M10 6v20M22 6v20' stroke='%236ea8ff' stroke-width='2'/></svg>"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      try {
+        const t = localStorage.getItem("theme");
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <b><a href="index.html">Augustine Ojumah</a></b>
+      <div>
+        <a href="index.html">Home</a><a href="work.html" aria-current="page">Work</a
+        ><a href="about.html">About</a><a href="contact.html">Contact</a>
+      </div>
+      <button class="theme" type="button"></button>
+    </nav>
+    <main>
+      <section id="heat">
+        <h1>Cooler cities</h1>
+        <p class="lead">Calgary’s surface heat against its vegetation, 2016. Drag to compare.</p>
+        <div class="map" id="map">
+          <img src="img/heat.jpg" alt="Land surface temperature map of Calgary, 2016" /><img
+            src="img/ndvi.jpg"
+            alt="NDVI vegetation map of Calgary, 2016"
+          /><i></i>
+        </div>
+        <div class="ends">
+          <span>Surface temperature (20 to 45 °C)</span><span>Vegetation (NDVI 0 to 1)</span>
+        </div>
+        <input
+          type="range"
+          value="50"
+          aria-label="Compare temperature and vegetation"
+          oninput="map.style.setProperty('--x',this.value+'%')"
+        />
+        <ol class="steps">
+          <li>Gather Landsat thermal and Sentinel-2 multispectral observations, 2015 to 2023.</li>
+          <li>Mask clouds, prepare rasters and compute NDVI.</li>
+          <li>Model with a linear regression baseline and LightGBM.</li>
+          <li>Map hot spots and assess green-space opportunities.</li>
+        </ol>
+        <dl>
+          <div>
+            <dt>LightGBM model R²</dt>
+            <dd>0.42</dd>
+          </div>
+          <div>
+            <dt>Model RMSE</dt>
+            <dd>4.69 °C</dd>
+          </div>
+          <div>
+            <dt>Scenario period</dt>
+            <dd>2024–33</dd>
+          </div>
+        </dl>
+        <p class="lead" style="margin-top: 24px">
+          Vegetation was negatively related to surface temperature. The model captures only some of
+          the spatial variation; urban form and climate variables could improve it.
+        </p>
+        <div class="two">
+          <figure>
+            <img
+              src="img/predicted.jpg"
+              alt="Predicted Calgary surface temperature for 2024"
+              style="border-radius: 18px"
+            />
+            <figcaption>Predicted surface temperature, 2024</figcaption>
+          </figure>
+          <div class="card">
+            <ul>
+              <li>Put tree canopy and green space in heat-vulnerable areas first.</li>
+              <li>Use green roofs and vertical planting where land is tight.</li>
+              <li>Monitor urban change with NDVI mapping.</li>
+              <li>Pair temperature modelling with site and infrastructure design.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note">Exploratory academic research, not a completed municipal design.</p>
+      </section>
+    </main>
+    <footer>
+      <p>Ojumah Augustine Ikechukwu, Calgary, Alberta</p>
+      <a href="mailto:augustineojumah.i@gmail.com"
+        ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 5h18v14H3zM3 6l9 7 9-7" /></svg
+        >Email</a
+      ><a href="https://linkedin.com/in/augustine-ojumah-38a005164"
+        ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"
+          /></svg
+        >LinkedIn</a
+      ><a href="portfolio.pdf" download
+        ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v12M7 10l5 5 5-5M4 21h16" /></svg
+        >Download portfolio (PDF)</a
+      >
+    </footer>
+    <nav class="tabs" aria-label="Pages">
+      <a href="index.html"
+        ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 11l9-8 9 8M5 10v10h14V10M9 20v-6h6v6" /></svg
+        >Home</a
+      ><a href="work.html" aria-current="page"
+        ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18" /></svg
+        >Work</a
+      ><a href="about.html"
+        ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6" /></svg
+        >About</a
+      ><a href="contact.html"
+        ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 5h18v14H3zM3 6l9 7 9-7" /></svg
+        >Contact</a
+      >
+    </nav>
+    <script src="theme.js"></script>
+  </body>
+</html>

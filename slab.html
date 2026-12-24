@@ -1,47 +1,160 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mezzanine floor slab, Augustine Ojumah</title><meta name="description" content="Reinforced-concrete mezzanine at CAN Auditorium, Asaba.">
-<meta property="og:title" content="Mezzanine floor slab, Augustine Ojumah"><meta property="og:image" content="img/scaffold.jpg">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2310151f'/><path d='M6 10h20M6 16h20M6 22h20M10 6v20M22 6v20' stroke='%236ea8ff' stroke-width='2'/></svg>">
-<link rel="stylesheet" href="style.css"><script>try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script></head><body>
-<nav aria-label="Main"><b><a href="index.html">Augustine Ojumah</a></b><div><a href="index.html">Home</a><a href="work.html" aria-current="page">Work</a><a href="about.html">About</a><a href="contact.html">Contact</a></div><button class="theme" type="button"></button></nav>
-<main><section id="slab">
-<h1>Inside the slab</h1>
-<p class="lead">The mezzanine gallery at CAN Auditorium, Asaba, is a 150 mm two-way reinforced-concrete slab. Here is one 4.0 × 5.0 m panel. Switch each layer of steel on or off.</p>
-<div class="sheet">
-<svg viewBox="0 0 580 480" role="img" aria-label="Plan of a 4 by 5 metre slab panel showing reinforcement spacing">
-<rect x="40" y="20" width="500" height="400" stroke="#fff" stroke-width="3"/>
-<g id="short" stroke="#6ea8ff" stroke-width="3"></g><g id="long" stroke="#ffc857" stroke-width="3"></g>
-<text x="290" y="460">5.0 m</text><text x="20" y="225" transform="rotate(-90 20 225)">4.0 m</text>
-</svg>
-<div class="keys"><button style="--c:#6ea8ff" aria-pressed="true" data-l="short">Short span: Y12 at 200 mm</button><button style="--c:#ffc857" aria-pressed="true" data-l="long">Long span: Y12 at 250 mm</button></div>
-</div>
-<p class="note">Bar spacing drawn to scale. Laps, curtailment and support steel are not shown.</p>
-<dl><div><dt>Factored ULS loading</dt><dd>15.14 kN/m²</dd></div><div><dt>Concrete cover</dt><dd>25 mm</dd></div><div><dt>Design basis, assembly loading</dt><dd>BS 8110</dd></div></dl>
-</section>
-<section class="two">
-<div><h2>On site</h2><ul>
-<li>Reviewed structural drawings and coordinated reinforcement detailing and schedules.</li>
-<li>Checked bar sizes, spacing, laps and cover against specifications.</li>
-<li>Supported formwork, concrete placement, inspections and quantity verification.</li>
-<li>Raised field issues with supervising engineers and contractors.</li></ul></div>
-<img src="img/slab.jpg" alt="Gallery slab formwork and propping under construction">
-</section>
-<section>
-<h2>Design intent has to survive the site</h2>
-<div class="gallery"><figure><img src="img/exterior.jpg" alt="Completed CAN Auditorium exterior"><figcaption>The completed Delta State Christian Centre</figcaption></figure><figure><img src="img/interior.jpg" alt="Auditorium interior with raised seating"><figcaption>Inside the finished auditorium</figcaption></figure></div>
-</section>
-</main>
-<footer><p>Ojumah Augustine Ikechukwu, Calgary, Alberta</p><a href="mailto:augustineojumah.i@gmail.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Email</a><a href="https://linkedin.com/in/augustine-ojumah-38a005164"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"/></svg>LinkedIn</a><a href="portfolio.pdf" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Download portfolio (PDF)</a></footer>
-<nav class="tabs" aria-label="Pages"><a href="index.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8M5 10v10h14V10M9 20v-6h6v6"/></svg>Home</a><a href="work.html" aria-current="page"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18"/></svg>Work</a><a href="about.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6"/></svg>About</a><a href="contact.html"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Contact</a></nav><script>
-const draw=(id,n,f)=>document.getElementById(id).innerHTML=Array.from({length:n},(_,i)=>f(i)).join('');
-// 100 px = 1 m. Short-span bars run the 4 m way; long-span bars run the 5 m way.
-draw('short',25,i=>`<path d="M${50+i*20} 23V417"/>`);
-draw('long',16,i=>`<path d="M43 ${32.5+i*25}H537"/>`);
-document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);document.getElementById(b.dataset.l).style.display=on?'':'none'});
-</script>
-<script>(()=>{const r=document.documentElement,b=document.querySelector('.theme'),m=matchMedia('(prefers-color-scheme: dark)');
-const dark=()=>r.dataset.theme?r.dataset.theme==='dark':m.matches;
-const label=()=>{b.innerHTML=dark()?'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16a4 4 0 100-8 4 4 0 000 8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500L19 19M19 5l-1.500 1.500M6.500 17.500L5 19"/></svg>':'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/></svg>';b.setAttribute('aria-label','Switch to '+(dark()?'light':'dark')+' mode')};
-b.onclick=()=>{r.dataset.theme=dark()?'light':'dark';try{localStorage.setItem('theme',r.dataset.theme)}catch(e){}label()};
-m.addEventListener('change',label);label()})()</script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Mezzanine floor slab, Augustine Ojumah</title>
+    <meta name="description" content="Reinforced-concrete mezzanine at CAN Auditorium, Asaba." />
+    <meta property="og:title" content="Mezzanine floor slab, Augustine Ojumah" />
+    <meta property="og:image" content="img/scaffold.jpg" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2310151f'/><path d='M6 10h20M6 16h20M6 22h20M10 6v20M22 6v20' stroke='%236ea8ff' stroke-width='2'/></svg>"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      try {
+        const t = localStorage.getItem("theme");
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <nav aria-label="Main">
+      <b><a href="index.html">Augustine Ojumah</a></b>
+      <div>
+        <a href="index.html">Home</a><a href="work.html" aria-current="page">Work</a
+        ><a href="about.html">About</a><a href="contact.html">Contact</a>
+      </div>
+      <button class="theme" type="button"></button>
+    </nav>
+    <main>
+      <section id="slab">
+        <h1>Inside the slab</h1>
+        <p class="lead">
+          The mezzanine gallery at CAN Auditorium, Asaba, is a 150 mm two-way reinforced-concrete
+          slab. Here is one 4.0 × 5.0 m panel. Switch each layer of steel on or off.
+        </p>
+        <div class="sheet">
+          <svg
+            viewBox="0 0 580 480"
+            role="img"
+            aria-label="Plan of a 4 by 5 metre slab panel showing reinforcement spacing"
+          >
+            <rect x="40" y="20" width="500" height="400" stroke="#fff" stroke-width="3" />
+            <g id="short" stroke="#6ea8ff" stroke-width="3"></g>
+            <g id="long" stroke="#ffc857" stroke-width="3"></g>
+            <text x="290" y="460">5.0 m</text>
+            <text x="20" y="225" transform="rotate(-90 20 225)">4.0 m</text>
+          </svg>
+          <div class="keys">
+            <button style="--c: #6ea8ff" aria-pressed="true" data-l="short">
+              Short span: Y12 at 200 mm</button
+            ><button style="--c: #ffc857" aria-pressed="true" data-l="long">
+              Long span: Y12 at 250 mm
+            </button>
+          </div>
+        </div>
+        <p class="note">
+          Bar spacing drawn to scale. Laps, curtailment and support steel are not shown.
+        </p>
+        <dl>
+          <div>
+            <dt>Factored ULS loading</dt>
+            <dd>15.14 kN/m²</dd>
+          </div>
+          <div>
+            <dt>Concrete cover</dt>
+            <dd>25 mm</dd>
+          </div>
+          <div>
+            <dt>Design basis, assembly loading</dt>
+            <dd>BS 8110</dd>
+          </div>
+        </dl>
+      </section>
+      <section class="two">
+        <div>
+          <h2>On site</h2>
+          <ul>
+            <li>
+              Reviewed structural drawings and coordinated reinforcement detailing and schedules.
+            </li>
+            <li>Checked bar sizes, spacing, laps and cover against specifications.</li>
+            <li>Supported formwork, concrete placement, inspections and quantity verification.</li>
+            <li>Raised field issues with supervising engineers and contractors.</li>
+          </ul>
+        </div>
+        <img src="img/slab.jpg" alt="Gallery slab formwork and propping under construction" />
+      </section>
+      <section>
+        <h2>Design intent has to survive the site</h2>
+        <div class="gallery">
+          <figure>
+            <img src="img/exterior.jpg" alt="Completed CAN Auditorium exterior" />
+            <figcaption>The completed Delta State Christian Centre</figcaption>
+          </figure>
+          <figure>
+            <img src="img/interior.jpg" alt="Auditorium interior with raised seating" />
+            <figcaption>Inside the finished auditorium</figcaption>
+          </figure>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>Ojumah Augustine Ikechukwu, Calgary, Alberta</p>
+      <a href="mailto:augustineojumah.i@gmail.com"
+        ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 5h18v14H3zM3 6l9 7 9-7" /></svg
+        >Email</a
+      ><a href="https://linkedin.com/in/augustine-ojumah-38a005164"
+        ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M10 14a5 5 0 007 0l3-3a5 5 0 00-7-7l-1 1M14 10a5 5 0 00-7 0l-3 3a5 5 0 007 7l1-1"
+          /></svg
+        >LinkedIn</a
+      ><a href="portfolio.pdf" download
+        ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v12M7 10l5 5 5-5M4 21h16" /></svg
+        >Download portfolio (PDF)</a
+      >
+    </footer>
+    <nav class="tabs" aria-label="Pages">
+      <a href="index.html"
+        ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 11l9-8 9 8M5 10v10h14V10M9 20v-6h6v6" /></svg
+        >Home</a
+      ><a href="work.html" aria-current="page"
+        ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18" /></svg
+        >Work</a
+      ><a href="about.html"
+        ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6" /></svg
+        >About</a
+      ><a href="contact.html"
+        ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 5h18v14H3zM3 6l9 7 9-7" /></svg
+        >Contact</a
+      >
+    </nav>
+    <script>
+      const draw = (id, n, f) =>
+        (document.getElementById(id).innerHTML = Array.from({ length: n }, (_, i) => f(i)).join(
+          "",
+        ));
+      // 100 px = 1 m. Short-span bars run the 4 m way; long-span bars run the 5 m way.
+      draw("short", 25, (i) => `<path d="M${50 + i * 20} 23V417"/>`);
+      draw("long", 16, (i) => `<path d="M43 ${32.5 + i * 25}H537"/>`);
+      document.querySelectorAll("[data-l]").forEach(
+        (b) =>
+          (b.onclick = () => {
+            const on = b.getAttribute("aria-pressed") !== "true";
+            b.setAttribute("aria-pressed", on);
+            document.getElementById(b.dataset.l).style.display = on ? "" : "none";
+          }),
+      );
+    </script>
+    <script src="theme.js"></script>
+  </body>
+</html>
